@@ -1,0 +1,36 @@
+device_id: "dist-sw-01"
+hostname: "Dist-SW-01"
+device_type: "switch"
+vendor: "cisco_ios"
+management_ip: "192.168.1.10"
+vlans:
+  - id: 10
+    name: "Management"
+    description: "Out-of-band management network"
+    is_active: true
+  - id: 20
+    name: "Engineering"
+    description: "Engineering & Dev workstations"
+    is_active: true
+  - id: 30
+    name: "Production-DMZ"
+    description: "DMZ Application Servers"
+    is_active: true
+  - id: 99
+    name: "Native-Blackhole"
+    description: "Unused native VLAN sink"
+    is_active: true
+interfaces:
+  - name: "GigabitEthernet1/0/1"
+    mode: "TRUNK"
+    allowed_vlans: [10, 20, 30]
+    native_vlan: 99
+    description: "Uplink to Core-RTR-01"
+  - name: "GigabitEthernet1/0/2"
+    mode: "ACCESS"
+    access_vlan: 20
+    description: "Floor 2 Engineering Switch"
+  - name: "GigabitEthernet1/0/3"
+    mode: "ACCESS"
+    access_vlan: 30
+    description: "DMZ Web Cluster Primary"

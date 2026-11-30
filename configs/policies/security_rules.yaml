@@ -1,0 +1,33 @@
+version: "1.0"
+policies:
+  firewall:
+    restricted_destination_ports:
+      ports: [22, 23, 3389, 445, 1433, 3306, 5432, 27017]
+      disallowed_source: "0.0.0.0/0"
+      severity: "CRITICAL"
+      remediation_message: "Direct exposure of management/database ports to the public internet creates severe security breach risk."
+    require_default_deny:
+      enabled: true
+      severity: "HIGH"
+      remediation_message: "Firewall must contain an explicit default-deny rule at the end of the ACL."
+
+  vlans:
+    prohibited_access_vlans:
+      vlans: [1, 99]
+      severity: "CRITICAL"
+      remediation_message: "VLAN 1 (default) or Native sink VLANs must never be assigned directly to access ports."
+    critical_trunk_vlans:
+      required_vlans: [10, 20]
+      trunk_interfaces: ["GigabitEthernet1/0/1"]
+      severity: "HIGH"
+      remediation_message: "Critical service or management VLAN missing from uplink trunk port, causing network outage."
+
+  routing:
+    prohibited_default_gateways:
+      blackhole_next_hops: ["0.0.0.0", "127.0.0.1"]
+      severity: "CRITICAL"
+      remediation_message: "Default route points to invalid/loopback address, causing complete traffic blackhole."
+    max_metric_threshold:
+      metric_limit: 1000
+      severity: "MEDIUM"
+      remediation_message: "Route metric excessively high, potential suboptimal routing path or misconfiguration."

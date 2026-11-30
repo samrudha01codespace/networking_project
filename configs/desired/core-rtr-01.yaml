@@ -1,0 +1,27 @@
+device_id: "core-rtr-01"
+hostname: "Core-RTR-01"
+device_type: "router"
+vendor: "cisco_ios"
+management_ip: "192.168.1.254"
+routes:
+  - prefix: "0.0.0.0/0"
+    next_hop: "198.51.100.1"
+    interface: "GigabitEthernet0/0/0"
+    metric: 1
+    admin_distance: 1
+    route_type: "STATIC"
+    description: "Default gateway via upstream ISP 1"
+  - prefix: "10.100.0.0/16"
+    next_hop: "10.0.0.2"
+    interface: "GigabitEthernet0/0/1"
+    metric: 10
+    admin_distance: 110
+    route_type: "OSPF"
+    description: "Data Center Interconnect route"
+  - prefix: "10.200.0.0/16"
+    next_hop: "10.0.0.3"
+    interface: "GigabitEthernet0/0/2"
+    metric: 20
+    admin_distance: 20
+    route_type: "BGP"
+    description: "Cloud VPC Direct Connect"
